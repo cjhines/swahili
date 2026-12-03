@@ -58,6 +58,9 @@ describe('English: the lenient rules', () => {
     // " / " separates meanings
     ['to look at', 'to look / to look at / to be careful'],
     ['be careful', 'to look / to look at / to be careful'],
+    // ...but not inside brackets
+    ['time', 'time (moment / occasion)'],
+    ['them', 'they / them (on its own)'],
     // "to", "a", "the" are optional
     ['look', 'to look / to look at / to be careful'],
     ['wait', 'to wait'],

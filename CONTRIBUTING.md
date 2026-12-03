@@ -29,7 +29,8 @@ errors as you type.
 - `alt`: other accepted Swahili forms, e.g. `alt: [alfu moja]` for *elfu moja*. Typing mode
   accepts them too.
 - `en`: separate meanings with " / " (`to look / to look at`). Typing mode accepts any one of
-  them; a comma doesn't separate meanings.
+  them; a comma doesn't separate meanings, and nor does a " / " inside brackets:
+  `time (moment / occasion)` is one meaning, so "time" is right.
 - `hint`: shown on the front when going English → Swahili, to tell apart words with the same
   English, e.g. `hint: (for someone)`.
 - `example`: `{ sw: Ninasoma kitabu., en: I am reading a book. }`

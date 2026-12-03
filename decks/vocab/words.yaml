@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schema/vocab-deck.schema.json
+title: Words
+cards:
+  - id: vocab-mbaya
+    kind: word
+    sw: mbaya
+    en: bad
+
+  - id: vocab-wao
+    kind: word
+    sw: wao
+    en: they / them (on its own)
+
+  - id: vocab-tena
+    kind: word
+    sw: tena
+    en: again
+
+  - id: vocab-sijui
+    kind: word
+    sw: sijui
+    en: I don't know

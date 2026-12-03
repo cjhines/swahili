@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../schema/vocab-deck.schema.json
+title: Nouns
+cards:
+  - id: vocab-matunda
+    kind: noun
+    sw: matunda
+    en: fruits
+    note: One fruit is tunda.
+
+  - id: vocab-kijana
+    kind: noun
+    sw: kijana
+    en: young person
+    plural: vijana
+
+  - id: vocab-bustani
+    kind: noun
+    sw: bustani
+    en: garden
+    plural: bustani
+
+  - id: vocab-kisu
+    kind: noun
+    sw: kisu
+    en: knife
+    plural: visu
+
+  - id: vocab-barua
+    kind: noun
+    sw: barua
+    en: letter
+    plural: barua
+
+  - id: vocab-jibu
+    kind: noun
+    sw: jibu
+    en: answer (noun)
+    plural: majibu
+
+  - id: vocab-mkulima
+    kind: noun
+    sw: mkulima
+    en: farmer
+    plural: wakulima
+
+  - id: vocab-ndugu
+    kind: noun
+    sw: ndugu
+    en: sibling / relative
+    plural: ndugu
+
+  - id: vocab-kijiko
+    kind: noun
+    sw: kijiko
+    en: spoon
+    plural: vijiko
+
+  - id: vocab-mtalii
+    kind: noun
+    sw: mtalii
+    en: tourist
+    plural: watalii
+
+  - id: vocab-mswaki
+    kind: noun
+    sw: mswaki
+    en: toothbrush
+    plural: miswaki
+
+  - id: vocab-kifaransa
+    kind: noun
+    sw: Kifaransa
+    en: French (language)

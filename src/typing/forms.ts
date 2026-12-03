@@ -9,7 +9,8 @@ import type { Lang } from '../content/display.ts';
 /**
  * Every English form an answer accepts, for display and matching:
  * - the answer as it stands
- * - " / " separates meanings, each right on its own: "to look / to look at" → "to look", "to look at"
+ * - " / " separates meanings, each right on its own: "to look / to look at" → "to look", "to look at".
+ *   Not inside brackets: "time (moment / occasion)" is one meaning, so "time" is right.
  * - a bracketed part is optional: "It (N-class)" → "It"; "(plural)" may also be "all" ("you all")
  * - "he/she" may be "he", "she" or "he or she"
  * - "yet" is optional after haven't / hasn't ("We haven't read"). Not after don't: "I don't know
@@ -19,7 +20,8 @@ import type { Lang } from '../content/display.ts';
  * - a number in words may be written in digits ("twenty-two" → "22")
  */
 export const englishForms = (answer: string): string[] => {
-  const forms = answer.split(/\s+\/\s+/).flatMap((meaning) => {
+  // A " / " followed by a ")" before any "(" is inside brackets.
+  const forms = answer.split(/\s+\/\s+(?![^()]*\))/).flatMap((meaning) => {
     // "He/she reads" → "She reads", not "she reads".
     const capital = /^\p{Lu}/u.test(meaning);
     return [

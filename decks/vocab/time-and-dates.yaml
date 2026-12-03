@@ -37,3 +37,27 @@ cards:
     kind: word
     sw: Jumapili
     en: Sunday
+
+  - id: vocab-wakati
+    kind: noun
+    sw: wakati
+    en: time (moment / occasion)
+    plural: nyakati
+
+  - id: vocab-tarehe
+    kind: noun
+    sw: tarehe
+    en: date / dates
+    plural: tarehe
+
+  - id: vocab-mwezi
+    kind: noun
+    sw: mwezi
+    en: month / moon
+    plural: miezi
+
+  - id: vocab-miezi
+    kind: noun
+    sw: miezi
+    en: months
+    note: One month is mwezi.
