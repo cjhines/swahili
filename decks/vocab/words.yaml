@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schema/vocab-deck.schema.json
-title: Words
+title: Misc
 cards:
   - id: vocab-mbaya
     kind: word
