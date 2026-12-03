@@ -18,7 +18,7 @@ const swipe = async (page: Page, direction: 'right' | 'left') => {
   await page.mouse.up();
 };
 
-/** Setup: Complete deck, Time + dates only (7 cards), marking by hand unless `typing`. */
+/** Setup: Complete deck, Time + dates only (11 cards), marking by hand unless `typing`. */
 const startTimeAndDates = async (page: Page, { typing = false } = {}) => {
   await page.goto('/swahili/');
   await page.getByRole('radio', { name: 'Complete deck' }).check();
@@ -26,7 +26,7 @@ const startTimeAndDates = async (page: Page, { typing = false } = {}) => {
   await page.getByLabel(/^Time \+ dates/).check();
   await page.getByLabel(/^Type your answer/).setChecked(typing);
   await expect(page.getByRole('button', { name: /^Start/ })).toHaveText(
-    'Start · 7 cards'
+    'Start · 11 cards'
   );
   await page.getByRole('button', { name: /^Start/ }).click();
 };
@@ -47,8 +47,8 @@ test('a whole Complete deck run with taps and swipes, then progress survives a r
 }) => {
   await startTimeAndDates(page);
 
-  for (let i = 0; i < 7; i++) {
-    await expect(page.getByText(`${i}/7`)).toBeVisible();
+  for (let i = 0; i < 11; i++) {
+    await expect(page.getByText(`${i}/11`)).toBeVisible();
     // A swipe must never flip the card that replaces it.
     await expect(
       page.getByRole('button', { name: 'Show answer' })
@@ -78,9 +78,9 @@ test('swiping left is "Missed it", and the card comes back', async ({
   await card(page).click();
   const missed = await card(page).locator('.flashcard-prompt').textContent();
   await swipe(page, 'left');
-  await expect(page.getByText('0/7')).toBeVisible();
+  await expect(page.getByText('0/11')).toBeVisible();
 
-  // With 7 cards and an offset of 3–5, it reappears within the next 6.
+  // With 11 cards and an offset of 3–5, it reappears within the next 6.
   const seen: string[] = [];
   for (let i = 0; i < 6 && !seen.includes(missed!); i++) {
     seen.push((await card(page).locator('.flashcard-prompt').textContent())!);
@@ -101,7 +101,7 @@ test('a short drag springs back without marking', async ({ page }) => {
     steps: 5,
   });
   await page.mouse.up();
-  await expect(page.getByText('0/7')).toBeVisible();
+  await expect(page.getByText('0/11')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Got it' })).toBeVisible();
 });
 
@@ -111,14 +111,14 @@ test('leaving mid-run with the Back button returns to setup and offers to resume
   await startTimeAndDates(page);
   await page.keyboard.press(' ');
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByText('1/7')).toBeVisible();
+  await expect(page.getByText('1/11')).toBeVisible();
 
   await page.goBack();
   await expect(
     page.getByRole('heading', { name: /Kadi za Kiswahili/ })
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Resume (1/7)' }).click();
-  await expect(page.getByText('1/7')).toBeVisible();
+  await page.getByRole('button', { name: 'Resume (1/11)' }).click();
+  await expect(page.getByText('1/11')).toBeVisible();
 });
 
 test('Nani na Lini?: every tense can be chosen, and a session starts', async ({
@@ -134,7 +134,7 @@ test('Nani na Lini?: every tense can be chosen, and a session starts', async ({
   await expect(page.getByTestId('flashcard')).toBeVisible();
 });
 
-const DAYS: Record<string, string> = {
+const ENGLISH: Record<string, string> = {
   Jumatatu: 'Monday',
   Jumanne: 'Tuesday',
   Jumatano: 'Wednesday',
@@ -142,6 +142,10 @@ const DAYS: Record<string, string> = {
   Ijumaa: 'Friday',
   Jumamosi: 'Saturday',
   Jumapili: 'Sunday',
+  wakati: 'time',
+  tarehe: 'date',
+  mwezi: 'month',
+  miezi: 'months',
 };
 const answerBox = (page: Page) =>
   page.getByRole('textbox', { name: 'Your answer' });
@@ -150,11 +154,11 @@ test('typing: a whole run from the keyboard, and the answer box keeps focus thro
   page,
 }) => {
   await startTimeAndDates(page, { typing: true });
-  for (let i = 0; i < 7; i++) {
-    await expect(page.getByText(`${i}/7`)).toBeVisible();
+  for (let i = 0; i < 11; i++) {
+    await expect(page.getByText(`${i}/11`)).toBeVisible();
     await expect(answerBox(page)).toBeFocused();
     const sw = (await card(page).locator('.flashcard-prompt').textContent())!;
-    await page.keyboard.type(DAYS[sw]!.toLowerCase());
+    await page.keyboard.type(ENGLISH[sw]!.toLowerCase());
     await page.keyboard.press('Enter');
     await expect(card(page).locator('.flashcard-typed')).toContainText('✓');
     await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
@@ -162,7 +166,7 @@ test('typing: a whole run from the keyboard, and the answer box keeps focus thro
   }
   await expect(page.getByRole('heading', { name: /Hongera!/ })).toBeVisible();
   await expect(page.getByText('Got first time').locator('..')).toContainText(
-    '7'
+    '11'
   );
 });
 

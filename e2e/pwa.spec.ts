@@ -71,7 +71,7 @@ test('backup round trip: save, wipe the browser, restore, and every card is back
   await page.getByLabel(/^Time \+ dates/).check();
   await page.getByLabel(/^Type your answer/).uncheck(); // mark by hand
   await page.getByRole('button', { name: /^Start/ }).click();
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 11; i++) {
     await page.keyboard.press(' ');
     await page.keyboard.press('ArrowRight');
   }
@@ -100,7 +100,7 @@ test('backup round trip: save, wipe the browser, restore, and every card is back
   );
   await page.goto('/swahili/');
   await page.getByRole('radio', { name: 'Practice' }).check();
-  await expect(page.getByText('0 cards due · 7 new')).toBeVisible(); // all forgotten
+  await expect(page.getByText('0 cards due · 10 new')).toBeVisible(); // all forgotten (10 new at most)
 
   // Restore.
   page.once('dialog', (dialog) => dialog.accept());
@@ -109,7 +109,7 @@ test('backup round trip: save, wipe the browser, restore, and every card is back
     .getByLabel('Replace everything with a backup…')
     .setInputFiles(backupPath);
   await expect(page.getByRole('status')).toHaveText(
-    'Restored 7 cards from the backup.'
+    'Restored 11 cards from the backup.'
   );
 
   await page.getByRole('button', { name: 'Back', exact: true }).click();
